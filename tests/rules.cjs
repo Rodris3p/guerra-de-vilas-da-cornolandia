@@ -1,0 +1,17 @@
+const fs=require('node:fs');const vm=require('node:vm');const assert=require('node:assert/strict');
+const source=fs.readFileSync('web/app.js','utf8');const prefix=source.slice(0,source.indexOf('function setTheme'));
+const ctx=vm.createContext({window:{CORNOLANDIA_CONFIG:{}},document:{},console});
+vm.runInContext(prefix,ctx);
+const run=expr=>vm.runInContext(expr,ctx);
+assert.equal(run('cap({barracks:1})'),10);
+assert.equal(run('cap({barracks:2})'),12);
+assert.equal(run('defense({tower:1,wall:1})'),21);
+assert.equal(run('strength({giants:2,archers:3,thieves:1},{wall:2,tower:2})'),18.8);
+for(const [ratio,stars] of [[.5999,0],[.6,1],[.999,1],[1,2],[1.399,2],[1.4,3]])assert.equal(run('starsFor('+ratio+')'),stars);
+assert.equal(run('loot({gold:200},3,2)'),38);
+assert.equal(run('loot({gold:200},0,20)'),0);
+assert.equal(run('loot({gold:200},3,100)'),200);
+assert.equal(run('minePending({mine:1,pending_mine:0,mine_clock:"2026-12-22T00:00:00Z"},Date.parse("2026-12-22T01:00:00Z"))'),120);
+assert.equal(run('minePending({mine:2,pending_mine:0,mine_clock:"2026-12-22T00:00:00Z"},Date.parse("2026-12-23T01:00:00Z"))'),2880);
+assert.equal(run('minePending({mine:1,pending_mine:10,mine_clock:"2026-12-22T00:00:00Z"},Date.parse("2026-12-22T00:00:59Z"))'),10);
+console.log('PASSOU: capacidade, defesa, força, limites de estrelas, saque e produção da mina.');

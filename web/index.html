@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#214f41"><meta name="mobile-web-app-capable" content="yes">
+<title>Guerra de Vilas da Cornolândia</title><link rel="stylesheet" href="style.css"><script defer src="config.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<main class="shell">
+  <header class="top"><div class="brand"><span class="crest">🌽</span><div><small>REINO DA</small><strong>CORNOLÂNDIA</strong></div></div><button id="theme" class="icon" aria-label="Alternar tema">☀️</button></header>
+  <section id="loginView" class="login">
+    <div class="hero"><span class="hero-emblem">⚔️</span><div class="eyebrow">CONQUISTE O REINO</div><h1>Guerra de Vilas<br><em>da Cornolândia</em></h1><p>Seis vilas. Uma coroa. Quem será o campeão?</p></div>
+    <form class="panel login-form" id="loginForm"><h2>Entre na sua vila</h2><label for="player">Seu jogador</label><select id="player" required><option value="">Selecione seu nome</option></select><label for="password">Senha</label><input id="password" type="password" placeholder="Sua senha" required autocomplete="current-password"><button class="primary" type="submit">Entrar no reino <span>→</span></button><p id="loginNotice" class="status" role="status"></p></form>
+    <button id="demoBtn" class="secondary full">Explorar modo demonstração</button><p class="muted centered">A demonstração é local e não altera o jogo online.</p>
+  </section>
+  <section id="gameView" hidden>
+    <div class="player-bar"><div><span class="tiny" id="mode">ONLINE</span><h2 id="villageName">Minha vila</h2></div><button id="account" class="icon" title="Conta" aria-label="Conta">⚙️</button></div>
+    <div class="resources"><div><span>🪙</span><div><small>OURO</small><b id="gold">200</b></div></div><div><span>🏆</span><div><small>TROFÉUS</small><b id="trophies">0</b></div></div></div>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <section id="village" class="page"><div class="heading"><div><span class="eyebrow">SEU TERRITÓRIO</span><h1>Minha vila</h1></div><span class="pill" id="capacity">⚔️ 10 vagas</span></div>
+      <div class="village-map"><div class="map-title">VALE DO MILHO <span>✦</span></div><div class="terrain"><div class="path"></div><span class="tree t1">🌲</span><span class="tree t2">🌳</span><span class="tree t3">🌲</span><span class="tree t4">🌳</span><span class="tree t5">🌲</span><div class="map-grid" id="mapGrid"></div></div><div class="map-caption"><span>☀️ Reino protegido</span><span>Toque em uma construção</span></div></div>
+      <div class="mine-card"><div class="mine-icon">⛏️</div><div><small>MINA DE OURO • <span id="rate"></span>/min</small><strong id="pending">0 ouro</strong><div class="progress"><i id="mineFill"></i></div><small>Acúmulo máximo de 12h</small></div><button id="collect" class="gold-btn">Coletar</button></div>
+      <h2>Construções</h2><div id="buildings" class="buildings"></div>
+    </section>
+    <section id="attack" class="page" hidden><div class="heading"><div><span class="eyebrow">CAMPO DE BATALHA</span><h1>Atacar</h1></div><span class="pill">🪙 30</span></div>
+      <div class="panel"><h2>Escolha seu rival</h2><div id="rivals" class="rivals"></div></div>
+      <div class="panel"><div class="heading"><h2>Monte seu exército</h2><span class="pill" id="slots">0/10</span></div><div class="progress"><i id="armyFill"></i></div><div id="troops"></div></div>
+      <div class="panel tactical" id="estimate"></div><button class="primary full" id="attackBtn">⚔️ Lançar ataque · 30 ouro</button>
+    </section>
+    <section id="ranking" class="page" hidden><div class="heading"><div><span class="eyebrow">HALL DA GLÓRIA</span><h1>Ranking</h1></div><span class="pill">🏆 Troféus</span></div><div id="leaderboard" class="panel"></div></section>
+    <section id="history" class="page" hidden><div class="heading"><div><span class="eyebrow">CRÔNICAS DO REINO</span><h1>Histórico</h1></div></div><div id="historyList" class="panel"></div></section>
+  </section>
+  <nav id="nav" hidden><button data-page="village" class="active"><span>🏡</span>Minha vila</button><button data-page="attack"><span>⚔️</span>Atacar</button><button data-page="ranking"><span>🏆</span>Ranking</button><button data-page="history"><span>📜</span>Histórico</button></nav>
+</main>
+<dialog id="dialog"><div id="dialogContent"></div><button class="secondary full" id="closeDialog">Fechar</button></dialog>
+</body></html>
